@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: hanyumate-ollama
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: MODEL
+        value: phi3
+    disk:
+      name: ollama-models
+      mountPath: /root/.ollama
+      sizeGB: 15
